@@ -12,6 +12,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/mock/**").permitAll()   // Allow mock endpoints for load testing
+                        .requestMatchers("/api/**").permitAll()
                         .anyRequest().authenticated()               // All other endpoints require authentication
                 )
                 .csrf(csrf -> csrf.disable());  // CSRF disabled: REST API, no browser form submission

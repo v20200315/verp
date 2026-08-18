@@ -10,6 +10,7 @@ public class MockController {
 
     @GetMapping("/mock/ping")
     public Map<String, Object> ping() {
+
         return Map.of("status", "ok", "timestamp", System.currentTimeMillis());
     }
 }
